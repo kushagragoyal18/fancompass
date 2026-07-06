@@ -1,0 +1,14 @@
+# One-click deployment blueprint for https://render.com (free tier).
+# Netlify cannot host this app: it is a Python FastAPI server, not a static site.
+services:
+  - type: web
+    name: fancompass
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      # Optional: add ANTHROPIC_API_KEY in the Render dashboard (never commit it)
+      # to enable full GenAI mode; without it the app runs in offline mode.

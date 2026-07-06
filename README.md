@@ -91,6 +91,18 @@ To enable the full GenAI experience, set your key first (see `.env.example`):
 # macOS/Linux:           export ANTHROPIC_API_KEY="sk-ant-..."
 ```
 
+### Deployment (optional)
+
+This is a Python FastAPI **server**, so it needs a host that runs Python processes —
+**Netlify/GitHub Pages will not work** (they only serve static sites and JS functions).
+
+- **Render** (free tier, recommended): the repo includes a [`render.yaml`](render.yaml)
+  blueprint — create a new "Blueprint" service pointing at this repo and it deploys
+  automatically. Add `ANTHROPIC_API_KEY` as a dashboard environment variable to enable
+  full GenAI mode (it works in offline mode without it).
+- **Railway / Heroku-style hosts**: the included [`Procfile`](Procfile) works as-is.
+- The app automatically binds to `0.0.0.0:$PORT` when the platform injects `PORT`.
+
 ### Tests
 
 ```bash

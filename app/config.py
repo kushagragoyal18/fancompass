@@ -34,8 +34,18 @@ class Settings:
     model: str = field(
         default_factory=lambda: os.environ.get("FANCOMPASS_MODEL", DEFAULT_MODEL)
     )
-    host: str = field(default_factory=lambda: os.environ.get("FANCOMPASS_HOST", "127.0.0.1"))
-    port: int = field(default_factory=lambda: int(os.environ.get("FANCOMPASS_PORT", "8000")))
+    # Cloud hosts (Render, Railway, etc.) inject PORT and need a public bind;
+    # locally we default to loopback on 8000.
+    host: str = field(
+        default_factory=lambda: os.environ.get(
+            "FANCOMPASS_HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
+        )
+    )
+    port: int = field(
+        default_factory=lambda: int(
+            os.environ.get("PORT", os.environ.get("FANCOMPASS_PORT", "8000"))
+        )
+    )
 
     @property
     def ai_enabled(self) -> bool:
