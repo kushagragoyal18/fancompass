@@ -1,0 +1,114 @@
+{
+  "stadiums": [
+    {
+      "id": "nynj",
+      "name": "New York New Jersey Stadium",
+      "city": "East Rutherford, USA",
+      "capacity": 82500,
+      "zones": ["north", "east", "south", "west"],
+      "zone_adjacency": {
+        "north": ["east", "west"],
+        "east": ["north", "south"],
+        "south": ["east", "west"],
+        "west": ["south", "north"]
+      },
+      "gates": [
+        {"id": "nynj-a", "name": "Gate A", "zone": "north", "serves_sections": "101-115", "step_free": true},
+        {"id": "nynj-b", "name": "Gate B", "zone": "east", "serves_sections": "116-130", "step_free": true},
+        {"id": "nynj-c", "name": "Gate C", "zone": "south", "serves_sections": "131-145", "step_free": false},
+        {"id": "nynj-d", "name": "Gate D", "zone": "west", "serves_sections": "146-160", "step_free": true}
+      ],
+      "facilities": [
+        {"id": "nynj-f1", "type": "restroom", "name": "Restrooms — North Concourse", "zone": "north", "level": "100", "accessible": true},
+        {"id": "nynj-f2", "type": "restroom", "name": "Restrooms — South Concourse", "zone": "south", "level": "100", "accessible": true},
+        {"id": "nynj-f3", "type": "first_aid", "name": "First Aid Station 1", "zone": "east", "level": "100", "accessible": true},
+        {"id": "nynj-f4", "type": "first_aid", "name": "First Aid Station 2", "zone": "west", "level": "300", "accessible": true},
+        {"id": "nynj-f5", "type": "concession", "name": "Food Court — East Plaza", "zone": "east", "level": "100", "accessible": true},
+        {"id": "nynj-f6", "type": "concession", "name": "Grill Stands — West Concourse", "zone": "west", "level": "200", "accessible": true},
+        {"id": "nynj-f7", "type": "water_refill", "name": "Water Refill Point — North", "zone": "north", "level": "100", "accessible": true},
+        {"id": "nynj-f8", "type": "accessibility_services", "name": "Accessibility Services Desk", "zone": "north", "level": "100", "accessible": true},
+        {"id": "nynj-f9", "type": "prayer_room", "name": "Multi-faith Prayer Room", "zone": "west", "level": "100", "accessible": true},
+        {"id": "nynj-f10", "type": "lost_and_found", "name": "Lost & Found Office", "zone": "south", "level": "100", "accessible": true}
+      ],
+      "transport": [
+        {"id": "nynj-t1", "mode": "rail", "name": "Meadowlands Rail Line to Secaucus Junction", "headway_minutes": 10},
+        {"id": "nynj-t2", "mode": "bus", "name": "Coach USA 351 to Port Authority", "headway_minutes": 15},
+        {"id": "nynj-t3", "mode": "parking", "name": "Lots E/F (accessible spaces near Gate A)", "headway_minutes": 0}
+      ]
+    },
+    {
+      "id": "azteca",
+      "name": "Estadio Ciudad de México (Azteca)",
+      "city": "Mexico City, Mexico",
+      "capacity": 83264,
+      "zones": ["north", "east", "south", "west"],
+      "zone_adjacency": {
+        "north": ["east", "west"],
+        "east": ["north", "south"],
+        "south": ["east", "west"],
+        "west": ["south", "north"]
+      },
+      "gates": [
+        {"id": "azteca-1", "name": "Puerta 1", "zone": "north", "serves_sections": "Palcos & Nivel 1", "step_free": true},
+        {"id": "azteca-5", "name": "Puerta 5", "zone": "east", "serves_sections": "Nivel 2 Este", "step_free": true},
+        {"id": "azteca-9", "name": "Puerta 9", "zone": "south", "serves_sections": "Nivel 3 Sur", "step_free": false},
+        {"id": "azteca-15", "name": "Puerta 15", "zone": "west", "serves_sections": "Nivel 2 Oeste", "step_free": true}
+      ],
+      "facilities": [
+        {"id": "azteca-f1", "type": "restroom", "name": "Baños — Explanada Norte", "zone": "north", "level": "1", "accessible": true},
+        {"id": "azteca-f2", "type": "restroom", "name": "Baños — Túnel Sur", "zone": "south", "level": "1", "accessible": false},
+        {"id": "azteca-f3", "type": "first_aid", "name": "Puesto de Primeros Auxilios", "zone": "east", "level": "1", "accessible": true},
+        {"id": "azteca-f4", "type": "concession", "name": "Zona de Comida — Oriente", "zone": "east", "level": "2", "accessible": true},
+        {"id": "azteca-f5", "type": "water_refill", "name": "Punto de Agua — Poniente", "zone": "west", "level": "1", "accessible": true},
+        {"id": "azteca-f6", "type": "accessibility_services", "name": "Módulo de Accesibilidad", "zone": "north", "level": "1", "accessible": true},
+        {"id": "azteca-f7", "type": "prayer_room", "name": "Sala Multiconfesional", "zone": "south", "level": "1", "accessible": true},
+        {"id": "azteca-f8", "type": "lost_and_found", "name": "Objetos Perdidos", "zone": "west", "level": "1", "accessible": true}
+      ],
+      "transport": [
+        {"id": "azteca-t1", "mode": "light_rail", "name": "Tren Ligero — Estadio Azteca station", "headway_minutes": 8},
+        {"id": "azteca-t2", "mode": "bus", "name": "Metrobús Línea shuttle service", "headway_minutes": 12},
+        {"id": "azteca-t3", "mode": "parking", "name": "Estacionamiento Norte (accessible spaces at Puerta 1)", "headway_minutes": 0}
+      ]
+    },
+    {
+      "id": "bcplace",
+      "name": "BC Place Vancouver",
+      "city": "Vancouver, Canada",
+      "capacity": 54500,
+      "zones": ["north", "east", "south", "west"],
+      "zone_adjacency": {
+        "north": ["east", "west"],
+        "east": ["north", "south"],
+        "south": ["east", "west"],
+        "west": ["south", "north"]
+      },
+      "gates": [
+        {"id": "bc-a", "name": "Gate A (Terry Fox Plaza)", "zone": "south", "serves_sections": "201-220", "step_free": true},
+        {"id": "bc-c", "name": "Gate C", "zone": "east", "serves_sections": "221-240", "step_free": true},
+        {"id": "bc-f", "name": "Gate F", "zone": "north", "serves_sections": "241-253", "step_free": true},
+        {"id": "bc-h", "name": "Gate H", "zone": "west", "serves_sections": "425-455", "step_free": false}
+      ],
+      "facilities": [
+        {"id": "bc-f1", "type": "restroom", "name": "Restrooms — Level 2 North", "zone": "north", "level": "2", "accessible": true},
+        {"id": "bc-f2", "type": "restroom", "name": "Restrooms — Level 2 South", "zone": "south", "level": "2", "accessible": true},
+        {"id": "bc-f3", "type": "first_aid", "name": "First Aid — Section 216", "zone": "south", "level": "2", "accessible": true},
+        {"id": "bc-f4", "type": "concession", "name": "Concourse Eats — East", "zone": "east", "level": "2", "accessible": true},
+        {"id": "bc-f5", "type": "water_refill", "name": "Hydration Station — West", "zone": "west", "level": "2", "accessible": true},
+        {"id": "bc-f6", "type": "accessibility_services", "name": "Guest Services & Accessibility", "zone": "south", "level": "2", "accessible": true},
+        {"id": "bc-f7", "type": "prayer_room", "name": "Quiet / Prayer Room", "zone": "north", "level": "2", "accessible": true},
+        {"id": "bc-f8", "type": "lost_and_found", "name": "Lost & Found — Guest Services", "zone": "south", "level": "2", "accessible": true}
+      ],
+      "transport": [
+        {"id": "bc-t1", "mode": "metro", "name": "SkyTrain — Stadium–Chinatown station", "headway_minutes": 5},
+        {"id": "bc-t2", "mode": "bus", "name": "TransLink event shuttles", "headway_minutes": 10},
+        {"id": "bc-t3", "mode": "parking", "name": "Parkade on Expo Blvd (accessible spaces level 1)", "headway_minutes": 0}
+      ]
+    }
+  ],
+  "matches": [
+    {"id": "m1", "stadium_id": "nynj", "home": "Argentina", "away": "Nigeria", "kickoff_utc": "2026-07-07T20:00:00Z", "stage": "Round of 16"},
+    {"id": "m2", "stadium_id": "azteca", "home": "Mexico", "away": "Portugal", "kickoff_utc": "2026-07-08T02:00:00Z", "stage": "Round of 16"},
+    {"id": "m3", "stadium_id": "bcplace", "home": "Canada", "away": "Japan", "kickoff_utc": "2026-07-09T01:00:00Z", "stage": "Quarter-final"},
+    {"id": "m4", "stadium_id": "nynj", "home": "TBD", "away": "TBD", "kickoff_utc": "2026-07-19T19:00:00Z", "stage": "Final"}
+  ]
+}

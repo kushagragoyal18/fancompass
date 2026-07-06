@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FanCompass — GenAI stadium assistant for the FIFA World Cup 2026" />
+  <title>FanCompass · FIFA World Cup 2026 Stadium Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#chat-input">Skip to chat input</a>
+
+  <header class="site-header">
+    <h1>⚽ FanCompass</h1>
+    <p class="tagline">Your GenAI stadium assistant for the FIFA World Cup 2026</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel chat-panel" aria-label="Assistant chat">
+      <div class="controls">
+        <label for="stadium-select">Stadium</label>
+        <select id="stadium-select" aria-describedby="stadium-hint"></select>
+        <span id="stadium-hint" class="visually-hidden">
+          Choose the stadium you are at; answers use its live data.
+        </span>
+        <span id="ai-badge" class="badge" role="status"></span>
+      </div>
+
+      <div class="quick-actions" role="group" aria-label="Quick questions">
+        <button type="button" class="chip" data-q="Which gate has the shortest queue right now?">🚪 Fastest gate</button>
+        <button type="button" class="chip" data-q="Where is the nearest wheelchair accessible restroom?">♿ Accessible restroom</button>
+        <button type="button" class="chip" data-q="Where can I get food near the east zone?">🌮 Food nearby</button>
+        <button type="button" class="chip" data-q="How do I get home by public transport after the match?">🚇 Transport home</button>
+        <button type="button" class="chip" data-q="What matches are scheduled at this stadium?">📅 Match schedule</button>
+        <button type="button" class="chip" data-q="I need first aid — where do I go?">🩹 First aid</button>
+      </div>
+
+      <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation">
+        <div class="msg assistant">
+          <p>Hi! I'm FanCompass. Ask me anything about gates, queues, facilities,
+          accessibility, transport or the match schedule — in any language. 🌍</p>
+        </div>
+      </div>
+
+      <form id="chat-form" class="chat-form">
+        <label for="chat-input" class="visually-hidden">Your question</label>
+        <input
+          id="chat-input"
+          name="message"
+          type="text"
+          maxlength="2000"
+          autocomplete="off"
+          placeholder="e.g. ¿Dónde está el baño más cercano?"
+          required
+        />
+        <button type="submit" id="send-btn">Send</button>
+      </form>
+    </section>
+
+    <aside class="panel live-panel" aria-label="Live stadium status">
+      <h2>Live gate status</h2>
+      <ul id="gate-list" class="status-list"></ul>
+      <h2>Transport</h2>
+      <ul id="transport-list" class="status-list"></ul>
+      <p class="refresh-note">Refreshes every 30&nbsp;seconds · simulated feed</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>FanCompass demo — stadium data is illustrative, not official FIFA data.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
